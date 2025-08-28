@@ -1,0 +1,109 @@
+<!--  -->
+<!doctype html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:300,400,500,600,700&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Niyantri</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }</style>
+</head>
+<body style="font-family: 'Inter', sans-serif;" class="bg-gray-900 text-gray-100">
+  <header class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <a href="./index.html" class="text-2xl font-semibold tracking-wide">Niyantri</a>
+    <nav class="space-x-6">
+      <a href="./index.html" class="text-gray-300 hover:text-white">Home</a>
+      <a href="./about.html" class="text-gray-300 hover:text-white">About</a>
+      <a href="./menu.html" class="text-gray-300 hover:text-white">Menu</a>
+      <a href="./gallery.html" class="text-gray-300 hover:text-white">Gallery</a>
+      <a href="./contact.html" class="text-gray-300 hover:text-white">Contact</a>
+    </nav>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6 py-12">
+    <h1 class="text-3xl font-bold">Contact & Reservations</h1>
+    <p class="mt-2 text-gray-400">We'd love to hear from you. Use the forms below for general inquiries or to reserve a table.</p>
+
+    <div class="mt-8 grid md:grid-cols-2 gap-8">
+      <div>
+        <h3 class="font-semibold">Get in Touch</h3>
+        <form id="contactForm" class="mt-4 space-y-3 bg-gray-800 p-4 rounded-md">
+          <input name="name" placeholder="Your name" required class="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded text-gray-200" />
+          <input name="email" type="email" placeholder="you@example.com" required class="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded text-gray-200" />
+          <textarea name="message" placeholder="Message" rows="4" required class="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded text-gray-200"></textarea>
+          <div class="flex items-center justify-between">
+            <button type="submit" class="px-4 py-2 bg-amber-400 text-gray-900 rounded-md">Send</button>
+            <div id="contactStatus" class="text-sm text-gray-400"></div>
+          </div>
+        </form>
+
+        <div class="mt-6 text-gray-400">
+          <p>Address: 123 Placeholder Ave, City</p>
+          <p class="mt-1">Phone: (555) 012-3456</p>
+          <p class="mt-1">Email: hello@niyantri.example</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-semibold">Reserve a Table</h3>
+        <form id="reserveForm" class="mt-4 space-y-3 bg-gray-800 p-4 rounded-md">
+          <input name="name" placeholder="Name" required class="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded text-gray-200" />
+          <input name="phone" placeholder="Phone" required class="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded text-gray-200" />
+          <input name="date" type="date" required class="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded text-gray-200" />
+          <input name="time" type="time" required class="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded text-gray-200" />
+          <input name="party" type="number" min="1" max="20" placeholder="Party size" required class="w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded text-gray-200" />
+          <div class="flex items-center justify-between">
+            <button type="submit" class="px-4 py-2 bg-amber-400 text-gray-900 rounded-md">Reserve</button>
+            <div id="reserveStatus" class="text-sm text-gray-400"></div>
+          </div>
+        </form>
+
+        <div class="mt-6 text-gray-400">
+          <p>Hours: Mon–Fri 7:00–18:00 • Sat–Sun 8:00–17:00</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-10">
+      <h3 class="font-semibold">Location</h3>
+      <div class="mt-4 bg-gray-800 rounded-md h-48 flex items-center justify-center text-gray-400">Map placeholder — replace with an embedded Google Map</div>
+    </section>
+  </main>
+
+  <footer class="mt-20 border-t border-gray-800 py-8 text-gray-400 text-center">
+    <div>© Niyantri</div>
+  </footer>
+
+  <script>
+    // Contact form (mock)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const payload = { name: data.get('name'), email: data.get('email'), message: data.get('message') };
+      // store mock submission in localStorage
+      const key = 'niyantri_contact_submissions_v1';
+      const subs = JSON.parse(localStorage.getItem(key) || '[]');
+      subs.push({payload, createdAt: new Date().toISOString()});
+      localStorage.setItem(key, JSON.stringify(subs));
+      document.getElementById('contactStatus').innerText = 'Message sent (mock). We will reply at ' + payload.email;
+      e.target.reset();
+    });
+
+    // Reservation form (mock)
+    document.getElementById('reserveForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const reservation = { name: data.get('name'), phone: data.get('phone'), date: data.get('date'), time: data.get('time'), party: data.get('party') };
+      const key = 'niyantri_reservations_v1';
+      const res = JSON.parse(localStorage.getItem(key) || '[]');
+      res.push({reservation, createdAt: new Date().toISOString()});
+      localStorage.setItem(key, JSON.stringify(res));
+      document.getElementById('reserveStatus').innerText = 'Reservation requested — check your phone for confirmation (mock).';
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
