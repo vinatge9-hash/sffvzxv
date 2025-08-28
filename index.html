@@ -1,0 +1,238 @@
+<!--  -->
+<!doctype html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:300,400,500,600,700&display=swap" rel="stylesheet">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Niyantri — Mindful coffee, crafted daily.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+  </style>
+</head>
+<body style="font-family: 'Inter', sans-serif;" class="bg-gray-900 text-gray-100 antialiased">
+  <header class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <a href="./index.html" class="text-2xl font-semibold tracking-wide">Niyantri</a>
+    <nav class="space-x-6">
+      <a href="./index.html" class="text-gray-300 hover:text-white">Home</a>
+      <a href="./about.html" class="text-gray-300 hover:text-white">About</a>
+      <a href="./menu.html" class="text-gray-300 hover:text-white">Menu</a>
+      <a href="./gallery.html" class="text-gray-300 hover:text-white">Gallery</a>
+      <a href="./contact.html" class="text-gray-300 hover:text-white">Contact</a>
+      <button id="cartBtn" class="ml-4 px-3 py-1 bg-amber-400 text-gray-900 rounded-md font-medium">Cart (<span id="cartCount">0</span>)</button>
+    </nav>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6">
+    <section class="grid md:grid-cols-2 gap-12 items-center py-12">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight">Mindful coffee, crafted daily.</h1>
+        <p class="mt-6 text-gray-300">Niyantri is a minimalist coffee shop focused on careful sourcing and thoughtful brewing. Come for the coffee, stay for the calm.</p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="./menu.html" class="px-5 py-3 bg-amber-400 text-gray-900 rounded-md font-semibold">View Menu</a>
+          <a href="./contact.html#reserve" class="px-5 py-3 border border-gray-700 rounded-md text-gray-300 hover:text-white">Reserve a Table</a>
+          <a href="./gallery.html" class="px-5 py-3 border border-gray-700 rounded-md text-gray-300 hover:text-white">Gallery</a>
+        </div>
+
+        <div class="mt-8 text-sm text-gray-400">
+          <p>Open: Mon–Fri 7:00–18:00 • Sat–Sun 8:00–17:00</p>
+          <p class="mt-1">123 Placeholder Ave, City • (555) 012-3456 • hello@niyantri.example</p>
+        </div>
+      </div>
+
+      <div class="w-full rounded-xl overflow-hidden shadow-lg bg-gradient-to-br from-gray-800 to-gray-700 flex items-center justify-center h-64">
+        <img src="https://images.unsplash.com/photo-1634637295925-d41f54d0ef66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3ODkyNDZ8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwY29mZmVlJTIwY3VwJTIwb24lMjBkYXJrJTIwdGFibGV8ZW58MHwwfHx8MTc1NjM2OTIwMHww&ixlib=rb-4.1.0&q=80&w=1080" alt="Minimalist coffee cup" class="object-cover w-full h-full opacity-90" />
+      </div>
+    </section>
+
+    <section class="py-12 border-t border-gray-800">
+      <h2 class="text-2xl font-semibold">Quick Order</h2>
+      <p class="text-gray-400 mt-2">Add items from our featured selection to the cart and checkout with the mock PayPal flow.</p>
+
+      <div class="mt-6 grid sm:grid-cols-2 gap-6">
+        <div class="p-4 bg-gray-800 rounded-lg flex items-center justify-between">
+          <div>
+            <h3 class="font-medium">Espresso</h3>
+            <p class="text-gray-400 text-sm">Rich, short shot — $3.00</p>
+          </div>
+          <button class="addToCartBtn px-3 py-2 bg-amber-400 text-gray-900 rounded-md" data-name="Espresso" data-price="3.00">Add</button>
+        </div>
+
+        <div class="p-4 bg-gray-800 rounded-lg flex items-center justify-between">
+          <div>
+            <h3 class="font-medium">Pour Over (single origin)</h3>
+            <p class="text-gray-400 text-sm">Carefully brewed — $5.50</p>
+          </div>
+          <button class="addToCartBtn px-3 py-2 bg-amber-400 text-gray-900 rounded-md" data-name="Pour Over (single origin)" data-price="5.50">Add</button>
+        </div>
+
+        <div class="p-4 bg-gray-800 rounded-lg flex items-center justify-between">
+          <div>
+            <h3 class="font-medium">Cold Brew</h3>
+            <p class="text-gray-400 text-sm">Smooth & refreshing — $4.50</p>
+          </div>
+          <button class="addToCartBtn px-3 py-2 bg-amber-400 text-gray-900 rounded-md" data-name="Cold Brew" data-price="4.50">Add</button>
+        </div>
+
+        <div class="p-4 bg-gray-800 rounded-lg flex items-center justify-between">
+          <div>
+            <h3 class="font-medium">Croissant</h3>
+            <p class="text-gray-400 text-sm">Flaky butter pastry — $3.50</p>
+          </div>
+          <button class="addToCartBtn px-3 py-2 bg-amber-400 text-gray-900 rounded-md" data-name="Croissant" data-price="3.50">Add</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 border-t border-gray-800">
+      <h2 class="text-2xl font-semibold">Our Space</h2>
+      <p class="text-gray-400 mt-2">A minimalist, calm environment designed for focus and conversation.</p>
+      <div class="mt-6 grid sm:grid-cols-3 gap-4">
+        <img src="https://pixabay.com/get/ga17e7ce97fc6aeba2eb9c20c95d41bb845fa06f1f134f1c113ae6b11281d281df21db88e3cfae60b0d24ea371ba3c8f57c3170428551d6063534f84c697f0a62_640.jpg" alt="Interior" class="w-full h-40 object-cover rounded-md" />
+        <img src="https://pixabay.com/get/ge33e4c3acc2632c65bc1d42e8fb1807206becc308512549edc64b8af4ef578ec9bda8e9b160428cd38aa5fe98d4eb6fd216cc3b60854f2af7e6e63faad2b5cff_640.jpg" alt="Barista" class="w-full h-40 object-cover rounded-md" />
+        <img src="https://images.pexels.com/photos/1883377/pexels-photo-1883377.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Beans" class="w-full h-40 object-cover rounded-md" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-end md:items-center justify-center z-50">
+    <div class="bg-gray-900 w-full max-w-2xl rounded-t-lg md:rounded-lg p-6">
+      <div class="flex items-start justify-between">
+        <h3 class="text-xl font-semibold">Your Cart</h3>
+        <button id="closeCart" class="text-gray-400 hover:text-white">Close</button>
+      </div>
+
+      <div id="cartItems" class="mt-4 space-y-3 text-gray-300">
+        <!-- cart items injected here -->
+      </div>
+
+      <div class="mt-6 flex items-center justify-between">
+        <div class="text-gray-400">Total: <span id="cartTotal" class="text-white font-medium">$0.00</span></div>
+        <div class="flex items-center gap-3">
+          <button id="clearCart" class="px-4 py-2 border border-gray-700 rounded-md text-gray-300">Clear</button>
+          <button id="checkoutBtn" class="px-4 py-2 bg-amber-400 text-gray-900 rounded-md">Checkout (PayPal)</button>
+        </div>
+      </div>
+
+      <div id="checkoutStatus" class="mt-4 text-sm text-gray-400"></div>
+    </div>
+  </div>
+
+  <footer class="mt-20 border-t border-gray-800 py-8 text-gray-400">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-start justify-between">
+      <div>
+        <div class="text-lg font-semibold">Niyantri</div>
+        <div class="mt-2 text-sm">Mindful coffee, crafted daily.</div>
+      </div>
+      <div class="mt-4 md:mt-0 text-sm">
+        <div>123 Placeholder Ave, City</div>
+        <div class="mt-1">Mon–Fri 7:00–18:00 • Sat–Sun 8:00–17:00</div>
+        <div class="mt-1">(555) 012-3456 • hello@niyantri.example</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cart helpers (localStorage)
+    const CART_KEY = 'niyantri_cart_v1';
+
+    function getCart() {
+      try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch(e) { return []; }
+    }
+    function saveCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+    function addToCart(item){
+      const cart = getCart();
+      cart.push(item);
+      saveCart(cart);
+      renderCartCount();
+    }
+
+    function clearCart(){ localStorage.removeItem(CART_KEY); renderCart(); renderCartCount(); }
+
+    function renderCartCount(){
+      const count = getCart().length;
+      document.getElementById('cartCount').innerText = count;
+    }
+
+    function renderCart(){
+      const itemsEl = document.getElementById('cartItems');
+      const cart = getCart();
+      itemsEl.innerHTML = '';
+      if(cart.length === 0){ itemsEl.innerHTML = '<div class="text-gray-500 py-4">Cart is empty.</div>'; document.getElementById('cartTotal').innerText = '$0.00'; return; }
+      let total = 0;
+      cart.forEach((it, idx) =>{
+        total += parseFloat(it.price);
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between';
+        div.innerHTML = `<div><div class="font-medium">${it.name}</div><div class="text-sm text-gray-400">$${Number(it.price).toFixed(2)}</div></div><div><button data-idx="${idx}" class="removeItem text-sm text-amber-400">Remove</button></div>`;
+        itemsEl.appendChild(div);
+      });
+      document.getElementById('cartTotal').innerText = '$' + total.toFixed(2);
+
+      document.querySelectorAll('.removeItem').forEach(btn=>{
+        btn.addEventListener('click', e=>{
+          const idx = parseInt(e.target.dataset.idx,10);
+          const c = getCart();
+          c.splice(idx,1);
+          saveCart(c);
+          renderCart(); renderCartCount();
+        });
+      });
+    }
+
+    // Add buttons
+    document.querySelectorAll('.addToCartBtn').forEach(btn =>{
+      btn.addEventListener('click', e=>{
+        const name = e.currentTarget.dataset.name;
+        const price = e.currentTarget.dataset.price;
+        addToCart({name, price});
+        alert(name + ' added to cart');
+      });
+    });
+
+    // Cart modal toggles
+    const cartModal = document.getElementById('cartModal');
+    document.getElementById('cartBtn').addEventListener('click', ()=>{ renderCart(); cartModal.classList.remove('hidden'); cartModal.classList.add('flex'); });
+    document.getElementById('closeCart').addEventListener('click', ()=>{ cartModal.classList.add('hidden'); cartModal.classList.remove('flex'); });
+    document.getElementById('clearCart').addEventListener('click', ()=>{ if(confirm('Clear the cart?')) clearCart(); });
+
+    // Checkout (mock PayPal flow)
+    function mockPayPalPayment(order){
+      // Simulated client-side mock of PayPal API — replace with real integration later
+      return new Promise((resolve, reject)=>{
+        document.getElementById('checkoutStatus').innerText = 'Processing payment...';
+        setTimeout(()=>{
+          const success = true; // flip to false to simulate failure
+          if(success){
+            resolve({id: 'MOCK-PAY-' + Date.now(), status: 'COMPLETED'});
+          } else {
+            reject(new Error('Payment failed (mock)'));
+          }
+        }, 1400);
+      });
+    }
+
+    document.getElementById('checkoutBtn').addEventListener('click', async ()=>{
+      const cart = getCart();
+      if(cart.length === 0){ alert('Your cart is empty'); return; }
+      const order = {items: cart, total: document.getElementById('cartTotal').innerText};
+      try{
+        const res = await mockPayPalPayment(order);
+        document.getElementById('checkoutStatus').innerHTML = '<span class="text-green-400">Payment completed — ID: ' + res.id + '</span>';
+        clearCart();
+      } catch(err){
+        document.getElementById('checkoutStatus').innerHTML = '<span class="text-red-400">' + err.message + '</span>';
+      }
+    });
+
+    // Initial render
+    renderCartCount();
+  </script>
+</body>
+</html>
